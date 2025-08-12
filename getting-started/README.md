@@ -1,4 +1,5 @@
 # Getting Started with OPEA
+
 This is a guide to deploy the ChatQnA application from OPEA GenAIExamples across multiple cloud platforms, including Amazon Web Services (AWS), Google Cloud Platform (GCP), IBM Cloud, Microsoft Azure Oracle Cloud Infrastructure, and Intel® Tiber™ AI Cloud, enabling developers for specific needs and requirements. For additional deployment targets, see the [ChatQnA tutorial](/tutorial/ChatQnA/ChatQnA_Guide.rst).
 
 ## Understanding OPEA's Core Components
@@ -7,7 +8,6 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 - GenAIComps is a collection of microservice components that form a service-based toolkit. This includes a variety of services such as llm (large language models), embedding, and reranking, among others.
 - GenAIExamples provides practical and deployable solutions to help users implement these services effectively. Examples include ChatQnA and DocSum, which leverage the microservices for specific applications.
-
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 **Step 1: Create Virtual Server**
 
-1. Open the [AWS console](https://console.aws.amazon.com/console/home) and search for **EC2** in the search bar. 
+1. Open the [AWS console](https://console.aws.amazon.com/console/home) and search for **EC2** in the search bar.
 
 2. Select **Launch instance** to start creating a virtual server.
 
@@ -27,16 +27,21 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 4. Under **Quick Start**, choose Ubuntu (`ami-id : ami-04dd23e62ed049936`) as the base OS.
 
-5. In **Instance type**, select an instance for the desired Intel processor.
+5. In **Instance type**, select an instance for the desired processor.
 
-   >**Note**: It is recommended to use the `m7i.4xlarge` or larger instance for an Intel® 4th Gen Xeon© Scalable Processor. For more information on virtual servers on AWS, visit the [AWS and Intel page](https://aws.amazon.com/intel/).
+   **Intel processor:**
+
+   > **Note**: It is recommended to use the `m7i.4xlarge` or larger instance for an Intel® 4th Gen Xeon© Scalable Processor. For more information on virtual servers on AWS, visit the [AWS and Intel page](https://aws.amazon.com/intel/).
+
+   **AMD processor:**
+
+   > **Note**: It is recommended to use the `m7a.4xlarge` or larger instance for an AMD 4th Gen EPYC™ 9004 Processor. For more information on virtual servers on AWS, visit the [AWS and AMD page](https://aws.amazon.com/ec2/amd/).
 
 6. Create a new key pair for SSH access by naming it, or select an existing key pair from the dropdown list.
 
 7. Under **Network Settings**:
-
-   -  Choose an existing security group, or
-   -  Select **Create security group** and enable **Allow SSH traffic** and **Allow HTTP traffic**.
+   - Choose an existing security group, or
+   - Select **Create security group** and enable **Allow SSH traffic** and **Allow HTTP traffic**.
 
 8. In **Storage**, set the size to 100 GiB.
 
@@ -51,12 +56,11 @@ Before moving forward, it's important to get familiar with two key elements of O
 3. Select **Edit inbound rules** on the right side of the window.
 
 4. To add a rule, select **Add rule** and enter the following:
+   - Type: Custom TCP
+   - Port Range: 80
+   - Source: 0.0.0.0/0
 
-   -  Type: Custom TCP
-   -  Port Range: 80
-   -  Source: 0.0.0.0/0 
-
-   >**Note**: To learn more, see [editing inbound or outbound rules](https://docs.aws.amazon.com/finspace/latest/userguide/step5-config-inbound-rule.html) from AWS documentation.
+   > **Note**: To learn more, see [editing inbound or outbound rules](https://docs.aws.amazon.com/finspace/latest/userguide/step5-config-inbound-rule.html) from AWS documentation.
 
 5. Select **Save rules** to commit the changes.
 
@@ -70,9 +74,15 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 3. Select the base OS as `Ubuntu 24.04 LTS` from Marketplace .
 
-4. Select an Instance type that is based on Intel hardware.
+4. Select an Instance type that is based on the hardware.
 
-> **Note:** It is recommended to select a `c4-standard-32` or larger instance with an Intel(R) 4th Gen Xeon(C) Scalable Processor, and the minimum supported c3 instance type is c3-standard-8 with 32GB memory. For more information, visit [virtual servers on GCP](https://cloud.google.com/intel).
+   **Intel Hardware:**
+
+   > **Note:** It is recommended to select a `c4-standard-32` or larger instance with an Intel(R) 4th Gen Xeon(C) Scalable Processor, and the minimum supported c3 instance type is c3-standard-8 with 32GB memory. For more information, visit [virtual servers on GCP](https://cloud.google.com/intel).
+
+   **AMD Hardware:**
+
+   > **Note:** It is recommended to select a `c4d` or larger instance with a 5th Generation AMD EPYC™ 9004 Series processor. For more information, visit [virtual servers on GCP](https://cloud.google.com/amd).
 
 5. Under Firewall settings select “Allow HTTP traffic” to access ChatQnA UI web portal.
 
@@ -120,9 +130,15 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 4. Select x64 in VM architecture.
 
-5. Select an Instance type that is based on Intel hardware.
+5. Select an Instance type that is based on the hardware.
 
->**Note**: It is recommended to select a `Standard_D16ds_v5` instance or larger with an Intel(R) 3rd/4th  Gen Xeon(C) Scalable Processor. This family of instances can be found in the (US) West US Region. Visit for more information [virtual machines on Azure](https://azure.microsoft.com/en-us/partners/directory/intel-corporation).
+   **Intel Hardware:**
+
+   > **Note**: It is recommended to select a `Standard_D16ds_v5` instance or larger with an Intel(R) 3rd/4th Gen Xeon(C) Scalable Processor. This family of instances can be found in the (US) West US Region. Visit for more information [virtual machines on Azure](https://azure.microsoft.com/en-us/partners/directory/intel-corporation).
+
+   **AMD Hardware:**
+
+   > **Note**: It is recommended to select a `Standard_D16as_v6` instance or larger with an AMD 4th Gen EPYC™ processors. Visit for more information [virtual machines on Azure](https://www.amd.com/en/ecosystem/csp/microsoft-azure.html).
 
 6. Select Password as Authentication type and create username and password for the instance.
 
@@ -134,7 +150,7 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 10. Click Go to resource -> Connect -> Connect -> SSH using Azure CLI. Accept the terms and then select "Configure + connect"
 
->**Note**: If there are issues connecting to the instance with SSH, trying connecting via the Bastion host with the username and password.
+> **Note**: If there are issues connecting to the instance with SSH, trying connecting via the Bastion host with the username and password.
 
 :::
 :::{tab-item} Oracle Cloud Infrastructure
@@ -144,11 +160,11 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 2. Provide a name to the VM and select the placement in the availability domains.
 
-3. In Image and Shape section click "Change Image" > "Ubuntu" and then select `Canonical  Ubuntu 24.04`. Submit using the "Select  Image"  button at the bottom.
+3. In Image and Shape section click "Change Image" > "Ubuntu" and then select `Canonical  Ubuntu 24.04`. Submit using the "Select Image" button at the bottom.
 
-4. Click the "Change Shape"   >  "Bare Metal Machine"  then select the `BM.Standard3.64`. Submit using the "Select Shape" button at the bottom.
+4. Click the "Change Shape" > "Bare Metal Machine" then select the `BM.Standard3.64`. Submit using the "Select Shape" button at the bottom.
 
-5. Select the VCN and the public subnet that the server needs to reside in.  If a new VCN/Subnet needs to be created then select the "Create new virtual cloud network"  and the "Create new public subnet" to create a subnet that is exposed to the internet.
+5. Select the VCN and the public subnet that the server needs to reside in. If a new VCN/Subnet needs to be created then select the "Create new virtual cloud network" and the "Create new public subnet" to create a subnet that is exposed to the internet.
 
 6. Next, save a private key by or upload an existing public key.
 
@@ -158,7 +174,7 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 9. Note the public IP address of the machine once its launched.
 
-10. Once the instance is launched, click on the subnet in the Primary VNIC section. Then click on the "Default Security List for vcn-xxxxxxxx-xxxx" , click on the "Add Ingress Rules".  Add the following information:
+10. Once the instance is launched, click on the subnet in the Primary VNIC section. Then click on the "Default Security List for vcn-xxxxxxxx-xxxx" , click on the "Add Ingress Rules". Add the following information:
     - Source CIDR: **0.0.0.0/0**
     - Source Port Range: **All**
     - Destination Port Range: **80**
@@ -174,7 +190,7 @@ Before moving forward, it's important to get familiar with two key elements of O
 
 2. Select the instance configuration, instance type, and machine image which will be Ubuntu.
 
->**Note**: It is recommended to use the `VM-SPR-LRG` powered by 4th Generation Intel® Xeon® Scalable processors with 64GB of memory and 64GB of disk or more to use a CPU to run an 8B-parameter model. Intel® Gaudi® AI Accelerators can also be used after requesting access. Click [here](https://console.cloud.intel.com/compute/reserve?backTo=catalog) to request the recommended VM instance. Users can request a single VM to do a single node docker deploy or obtain a kubernetes cluster of one or more nodes.
+> **Note**: It is recommended to use the `VM-SPR-LRG` powered by 4th Generation Intel® Xeon® Scalable processors with 64GB of memory and 64GB of disk or more to use a CPU to run an 8B-parameter model. Intel® Gaudi® AI Accelerators can also be used after requesting access. Click [here](https://console.cloud.intel.com/compute/reserve?backTo=catalog) to request the recommended VM instance. Users can request a single VM to do a single node docker deploy or obtain a kubernetes cluster of one or more nodes.
 
 3. Fill out the rest of the form such as giving the instance a name and answering any additional questions.
 
@@ -195,13 +211,13 @@ Before moving forward, it's important to get familiar with two key elements of O
    - Mode: **Round Robin**
    - Instances: **Select the name of the VM created**
 
->**Note**: If the NGINX port changes for ChatQnA, set the Listener and Instance ports accordingly. 
+> **Note**: If the NGINX port changes for ChatQnA, set the Listener and Instance ports accordingly.
 
 Click "Launch".
 
 9. Go back to Compute->Load Balancers to see the new load balancer. Note down the virtual IP address. This is what will be used to access the UI of ChatQnA on a web browser.
 
-10. Go to Instances, click on the name of the instance, and then click on "How to Connect via SSH". Follow the instructions to set up the SSH config and locate the SSH key. On the final step to run an SSH command to connect to the VM, add the *-i* argument with the private key and *-L* to forward port 80 if needed. Follow the command template below:
+10. Go to Instances, click on the name of the instance, and then click on "How to Connect via SSH". Follow the instructions to set up the SSH config and locate the SSH key. On the final step to run an SSH command to connect to the VM, add the _-i_ argument with the private key and _-L_ to forward port 80 if needed. Follow the command template below:
 
 `ssh -i <private_key> -J guest@<proxy_jump_ip_address> -L 80:localhost:80 ubuntu@<private_ip_address_of_vm`
 
@@ -210,17 +226,20 @@ If a load balancer is used, there is no need to include `-L 80:localhost:80`.
 :::
 ::::
 
-
 ## Deploy the ChatQnA Solution
+
 Use the command below to install docker:
+
 ```bash
 wget https://raw.githubusercontent.com/opea-project/docs/refs/heads/main/guide/installation/install_docker.sh
 chmod +x install_docker.sh
 ./install_docker.sh
 ```
+
 Configure Docker to run as a non-root user by following these [instructions](https://docs.docker.com/engine/install/linux-postinstall/)
 
 Clone the repo. It is recommended to checkout a specific release version (i.e. 1.0, 1.1, 1.2, etc):
+
 ```bash
 export RELEASE_VERSION=<release-version>
 git clone https://github.com/opea-project/GenAIExamples.git
@@ -229,6 +248,7 @@ git checkout tags/v${RELEASE_VERSION}
 ```
 
 Set the required environment variables:
+
 ```bash
 # Use localhost
 export host_ip="localhost"
@@ -241,6 +261,7 @@ export NGINX_PORT="NGINX_Port"
 ```
 
 Set up proxies if the machine is behind a firewall:
+
 ```bash
 export http_proxy="HTTP_Proxy"
 export https_proxy="HTTPs_Proxy"
@@ -249,23 +270,28 @@ export no_proxy="No_Proxy",chatqna-xeon-ui-server,chatqna-xeon-backend-server,da
 ```
 
 Set up other specific use-case environment variables in `set_env.sh` before running it. For example, this is where model(s) can be changed.
+
 ```bash
 cd ChatQnA/docker_compose/intel/cpu/xeon/
 source set_env.sh
 ```
 
 Start the services:
+
 ```bash
 docker compose -f compose.yaml up -d
 ```
->**Note**: It takes a few minutes for the services to start. Check the logs for the services to ensure that ChatQnA is running before proceeding further. If there is an error related to a port already in use, either 1) modify the `compose.yaml` to use another port or 2) stop the service using that port before retrying the `docker compose` command.  
+
+> **Note**: It takes a few minutes for the services to start. Check the logs for the services to ensure that ChatQnA is running before proceeding further. If there is an error related to a port already in use, either 1) modify the `compose.yaml` to use another port or 2) stop the service using that port before retrying the `docker compose` command.
 
 For example to check the logs for the `vllm-service`:
 
 ```bash
 docker logs vllm-service | grep Complete
 ```
+
 Proceed further **only after** the output shows `Application startup complete.` as shown:
+
 ```bash
 INFO:     Started server process [1]
 INFO:     Waiting for application startup.
@@ -292,9 +318,9 @@ Run `docker ps -a` as an additional check to verify that all the services are ru
 
 Interact with ChatQnA via a browser interface:
 
-* To view the ChatQnA interface, open a browser and navigate to the UI by inserting the public facing IP address: `http://{public_ip}:80’.
+- To view the ChatQnA interface, open a browser and navigate to the UI by inserting the public facing IP address: `http://{public_ip}:80’.
 
->**Note:** For users running on ITAC, open a browser to localhost:80 if using port forwarding OR the virtual IP address of the load balancer.
+> **Note:** For users running on ITAC, open a browser to localhost:80 if using port forwarding OR the virtual IP address of the load balancer.
 
 When asking a sample question such as 'What is OPEA?', a snapshot of the interface may look like:
 
@@ -316,19 +342,21 @@ Observe that the response is relevant and is based on the PDF uploaded. See the 
 ### Get Involved
 
 Calling all developers! If there is interest in building out GenAI components, microservices, and solutions to be a part of this evolving technology in its early stages:
-* Register for the mailing list:
-    * [Mailing List](https://lists.lfaidata.foundation/g/OPEA-announce)
-    * [Technical Discussions](https://lists.lfaidata.foundation/g/OPEA-technical-discuss)
-* Subscribe to the working group mailing lists
-    * [End user](https://lists.lfaidata.foundation/g/OPEA-End-User)
-    * [Evaluation](https://lists.lfaidata.foundation/g/OPEA-Evaluation)
-    * [Community](https://lists.lfaidata.foundation/g/OPEA-Community)
-    * [Research](https://lists.lfaidata.foundation/g/OPEA-Research)
-    * [Security](https://lists.lfaidata.foundation/g/OPEA-Security)
-* Go to the Community Section of the OPEA repo for [Contribution Guidelines](https://opea-project.github.io/latest/community/CONTRIBUTING.html) and step by step instructions.
-* Attend any of our community events and hackathons. https://wiki.lfaidata.foundation/display/DL/OPEA+Community+Events
+
+- Register for the mailing list:
+  - [Mailing List](https://lists.lfaidata.foundation/g/OPEA-announce)
+  - [Technical Discussions](https://lists.lfaidata.foundation/g/OPEA-technical-discuss)
+- Subscribe to the working group mailing lists
+  - [End user](https://lists.lfaidata.foundation/g/OPEA-End-User)
+  - [Evaluation](https://lists.lfaidata.foundation/g/OPEA-Evaluation)
+  - [Community](https://lists.lfaidata.foundation/g/OPEA-Community)
+  - [Research](https://lists.lfaidata.foundation/g/OPEA-Research)
+  - [Security](https://lists.lfaidata.foundation/g/OPEA-Security)
+- Go to the Community Section of the OPEA repo for [Contribution Guidelines](https://opea-project.github.io/latest/community/CONTRIBUTING.html) and step by step instructions.
+- Attend any of our community events and hackathons. https://wiki.lfaidata.foundation/display/DL/OPEA+Community+Events
 
 Current GenAI Examples
+
 - Simple chatbot that uses retrieval augmented generation (RAG) architecture. [ChatQnA](/tutorial/ChatQnA/ChatQnA_Guide.rst)
 - Code generation, from enabling non-programmers to generate code to improving productivity with code completion of complex applications. [CodeGen](https://opea-project.github.io/latest/GenAIExamples/CodeGen/README.html)
 - Make applications more flexible by porting to different languages. [CodeTrans](https://opea-project.github.io/latest/GenAIExamples/CodeTrans/README.html)
@@ -336,4 +364,3 @@ Current GenAI Examples
 - Mimic human behavior by iteratively searching, selecting, and synthesizing information across large bodies of content. [SearchQnA](https://opea-project.github.io/latest/GenAIExamples/SearchQnA/README.html)
 - Provide text descriptions from pictures, enable users to inquire directly about products, services, sites, etc. [VisualQnA](https://opea-project.github.io/latest/GenAIExamples/VisualQnA/README.html)
 - Reduce language barriers through customizable text translation systems. [Translation](https://opea-project.github.io/latest/GenAIExamples/Translation/README.html)
-
